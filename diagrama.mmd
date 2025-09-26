@@ -1,0 +1,7 @@
+flowchart LR
+  Internet --> WAF[WAF/CRS]
+  WAF --> LB[Load Balancer]
+  LB --> APP[App Node.js]
+  APP --> DB[(PostgreSQL)]
+  SIEM[Coleta/Correlação] -->|Logs| APP & DB
+  IAM[Identidade/2FA] --> APP
